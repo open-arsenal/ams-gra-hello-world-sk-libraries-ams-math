@@ -1,9 +1,10 @@
 BUILD_DIR ?= build
 CMAKE ?= cmake
+CTEST ?= ctest
 CPPCHECK ?= cppcheck
 CLANG_TIDY ?= clang-tidy
 
-.PHONY: all configure build lint check clean
+.PHONY: all configure build test lint check gate host-gate clean
 
 all: build
 
@@ -12,6 +13,9 @@ configure:
 
 build: configure
 	$(CMAKE) --build $(BUILD_DIR) --parallel
+
+test: build
+	$(CTEST) --test-dir $(BUILD_DIR) --output-on-failure
 
 lint: configure
 	$(CPPCHECK) --enable=warning,style,performance,portability \
@@ -25,7 +29,11 @@ lint: configure
 		-I include/ include/ src/
 	find src -name "*.cpp" | xargs -I {} $(CLANG_TIDY) -p $(BUILD_DIR) {} -- -Iinclude -std=c++20
 
-check: lint
+check: lint test
+
+gate: check
+
+host-gate: gate
 
 clean:
 	rm -rf $(BUILD_DIR)

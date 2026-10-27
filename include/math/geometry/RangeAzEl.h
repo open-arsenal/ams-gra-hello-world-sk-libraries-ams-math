@@ -30,9 +30,12 @@ struct AzEl
 	 */
 	double& operator[](size_t i)
 	{
-		if (i >= N) throw std::out_of_range("Index out of bounds");
-		double* pArray = &az;
-		return pArray[i];
+		switch (i)
+		{
+		case Az: return az;
+		case El: return el;
+		default: throw std::out_of_range("Index out of bounds");
+		}
 	}
 
 	/**
@@ -42,9 +45,12 @@ struct AzEl
 	 */
 	const double& operator[](size_t i) const
 	{
-		if (i >= N) throw std::out_of_range("Index out of bounds");
-		const double* pArray = &az;
-		return pArray[i];
+		switch (i)
+		{
+		case Az: return az;
+		case El: return el;
+		default: throw std::out_of_range("Index out of bounds");
+		}
 	}
 };
 
@@ -84,9 +90,14 @@ struct RangeAzEl
 	 */
 	double& operator[](size_t i)
 	{
-		if (i >= N) throw std::out_of_range("Index out of bounds");
-		double* pArray = &range;
-		return pArray[i];
+		switch (i)
+		{
+		case Range: return range;
+		case Az: return az;
+		case El: return el;
+		case RangeRate: return rangerate;
+		default: throw std::out_of_range("Index out of bounds");
+		}
 	}
 
 	/**
@@ -96,9 +107,14 @@ struct RangeAzEl
 	 */
 	const double& operator[](size_t i) const
 	{
-		if (i >= N) throw std::out_of_range("Index out of bounds");
-		const double* pArray = &range;
-		return pArray[i];
+		switch (i)
+		{
+		case Range: return range;
+		case Az: return az;
+		case El: return el;
+		case RangeRate: return rangerate;
+		default: throw std::out_of_range("Index out of bounds");
+		}
 	}
 };
 #define FOREACH_RAE(idx) for(size_t idx = 0; (idx) < RangeAzEl::N; (idx)++)

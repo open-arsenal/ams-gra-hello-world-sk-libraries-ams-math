@@ -88,9 +88,8 @@ namespace ams::util::math::geometry
 
 	EcefPoint RefFrame::project(const RangeAzEl &rae)
 	{
-		EcefPoint xSensor = makeVector({rae.range * sin(rae.az) * cos(rae.el), rae.range * cos(rae.az) * cos(rae.el), rae.range * sin(rae.el)});
-		EcefPoint ecef = ublas::prod(this->dcmT, this->ecefPos + xSensor);
-		return ecef;
+		Vector3d xSensor = makeVector({rae.range * cos(rae.az) * cos(rae.el), rae.range * sin(rae.az) * cos(rae.el), -rae.range * sin(rae.el)});
+		return refFrameToECEF(xSensor);
 	}
 
 	NedVelocity RefFrame::ecefVelToNedVel(const EcefVelocity &v) const
@@ -127,9 +126,9 @@ namespace ams::util::math::geometry
 	{
 		enum
 		{
-			lat,
-			lon,
-			alt
+			lat = 0,
+			lon = 1,
+			alt = 2
 		};
 
 		RangeAzEl uncert;
@@ -137,11 +136,14 @@ namespace ams::util::math::geometry
 		const size_t sizeofMatrix6d = 6;
 		const size_t sizeofMatrix3d = 3;
 
-		Matrix3d phi_ECEF_to_LLF = ecef_to_llf_rot(platLoc[lat], platLoc[lon]);
+		LLAPoint platLLA = ams::util::math::geometry::ecef2lla(platLoc);
+		LLAPoint tgtLLA = ams::util::math::geometry::ecef2lla(tgtPos);
 
-		Matrix3d phi_ECEF_to_NED = ecef_to_ned_rot(tgtPos[lat], tgtPos[lon]);
+		Matrix3d phi_ECEF_to_LLF = ecef_to_llf_rot(platLLA[0], platLLA[1]);
 
-		auto tgtPosECEF = lla2ecef(tgtPos[lat], tgtPos[lon], tgtPos[alt]);
+		Matrix3d phi_ECEF_to_NED = ecef_to_ned_rot(tgtLLA[0], tgtLLA[1]);
+
+		const EcefPoint &tgtPosECEF = tgtPos;
 
 		Vector3d tgtPosLLF = ublas::prod(phi_ECEF_to_LLF, (tgtPosECEF - ecefPos));
 

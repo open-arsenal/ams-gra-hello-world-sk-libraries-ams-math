@@ -181,7 +181,17 @@ namespace ams::util::math
 				remainder += std::femto::den;
 			}
 
-			integral += std::chrono::seconds{overflow};
+			long long sec = integral.count();
+			if (overflow > 0 && sec > std::chrono::seconds::max().count() - overflow)
+			{
+				throw std::overflow_error("UTCTime seconds overflow during normalization");
+			}
+			if (overflow < 0 && sec < std::chrono::seconds::min().count() - overflow)
+			{
+				throw std::underflow_error("UTCTime seconds underflow during normalization");
+			}
+
+			integral = std::chrono::seconds{sec + overflow};
 			fractional = Femtoseconds{remainder};
 		}
 	};
