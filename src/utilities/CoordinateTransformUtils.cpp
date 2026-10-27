@@ -1158,7 +1158,8 @@ namespace ams::util::math
 		const linearalgebra::Vector<double, 3> observerPosition(observerStateECEF.at(0), observerStateECEF.at(1), observerStateECEF.at(2));
 		const auto observerLLA = ECEFToLLA(observerPosition);
 
-		const linearalgebra::Matrix<double, 6, 6> dcmECEFtoNED = getNEDToECEFDCMPositonVelocity(observerLLA.at(0), observerLLA.at(1));
+		const linearalgebra::Matrix<double, 6, 6> dcmECEFtoNED =
+			ams::util::math::linearalgebra::transpose(getNEDToECEFDCMPositonVelocity(observerLLA.at(0), observerLLA.at(1)));
 
 		linearalgebra::Vector<double, 6> stateDiff(stateECEF);
 		stateDiff -= observerStateECEF;

@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.15)
+project(ams-math-tests CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+function(add_ams_math_test target source)
+    add_executable(${target} ${source})
+    target_link_libraries(${target} PRIVATE ams_math)
+    target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+    add_test(NAME ${target} COMMAND ${target})
+endfunction()
+
+add_ams_math_test(test_math_baseline test_math_baseline.cpp)
+add_ams_math_test(test_range_az_el test_range_az_el.cpp)
+add_ams_math_test(test_aspect_lead_angle test_aspect_lead_angle.cpp)
+add_ams_math_test(test_dcm_transforms test_dcm_transforms.cpp)
+add_ams_math_test(test_utctime test_utctime.cpp)
+add_ams_math_test(test_refframe test_refframe.cpp)

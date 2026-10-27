@@ -511,27 +511,16 @@ namespace ams::util::math::geometry
 	{
 		computeRangeBearing(latLonHead1[0], latLonHead1[1], latLonHead2[0], latLonHead2[1], range, bearing);
 
-		aspectAngle = std::abs(bearing - latLonHead1[2]);
-		if(aspectAngle > (180 * DegToRad))
-		{
-			aspectAngle = bearing + latLonHead1[2];
-		}
-
-		leadAngle = std::abs(bearing - latLonHead2[2]);
-		if(leadAngle > (180 * DegToRad))
-		{
-			leadAngle = bearing + latLonHead2[2];
-		}
+		aspectAngle = std::abs(wrap_pi_pi(bearing - latLonHead1[2]));
+		leadAngle = std::abs(wrap_pi_pi(bearing - latLonHead2[2]));
 	}
 
 	void computeAspectAndLeadAngle(double heading1, double heading2, double bearing, double &aspectAngle, double &leadAngle)
 	{
-		leadAngle = std::abs(bearing - heading2);
-		leadAngle = wrap_0_pi(leadAngle);
+		leadAngle = std::abs(wrap_pi_pi(bearing - heading2));
 
-		bearing = fmod((180 * DegToRad) + bearing, (360 * DegToRad));
-		aspectAngle = std::abs(bearing - heading1);
-		aspectAngle = wrap_0_pi(aspectAngle);
+		double reciprocalBearing = bearing + PI;
+		aspectAngle = std::abs(wrap_pi_pi(reciprocalBearing - heading1));
 	}
 
 	double deg_2_rad(double deg)
@@ -568,16 +557,7 @@ namespace ams::util::math::geometry
 
 	double wrap_0_pi(double rads)
 	{
-		rads = fmod(rads, PI); // returns a number in the range of +/- PI
-		while(rads < 0)
-		{
-			rads += PI;
-		}
-		while(rads > PI)
-		{
-			rads -= PI;
-		}
-		return rads;
+		return std::abs(wrap_pi_pi(rads));
 	}
 
 	double midpointWrapped(double minValue, double maxValue, double minBound, double maxBound)
