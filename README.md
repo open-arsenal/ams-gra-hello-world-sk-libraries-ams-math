@@ -9,6 +9,7 @@
 - [Installation](#installation)
 - [CMake Vendoring](#cmake-vendoring)
 - [Validation](#validation)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## Features
@@ -48,29 +49,30 @@ The target exports the `include/` directory and links against `Boost::boost`.
 
 ## Validation
 
-Build the project locally:
+Run full release validation (unit tests, cppcheck, clang-tidy, and repository audit):
+
+```bash
+make gate
+```
+
+You can also run incremental checks:
 
 ```bash
 make build
-```
-
-Run release validation, including cppcheck and clang-tidy:
-
-```bash
+make test
 make check
+make audit
 ```
 
-Run the same validation in the project container:
-
-```bash
-docker build -t ams-math -f Containerfile .
-```
-
-Or with Podman:
+The multi-stage container build validates environment parity and packages the runtime image:
 
 ```bash
 podman build -t ams-math -f Containerfile .
 ```
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the local verification workflow, code style guidelines, and merge request requirements.
 
 ## License
 

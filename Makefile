@@ -4,7 +4,7 @@ CTEST ?= ctest
 CPPCHECK ?= cppcheck
 CLANG_TIDY ?= clang-tidy
 
-.PHONY: all configure build test lint check gate host-gate clean
+.PHONY: all configure build test lint check audit gate host-gate clean
 
 all: build
 
@@ -31,7 +31,13 @@ lint: configure
 
 check: lint test
 
-gate: check
+audit:
+	@test -f LICENSE || test -f LICENSE.md || { echo "ERROR: LICENSE or LICENSE.md must exist at repository root"; exit 1; }
+	@test -f INTENT.md || { echo "ERROR: INTENT.md must exist at repository root"; exit 1; }
+	@test -f README.md || { echo "ERROR: README.md must exist at repository root"; exit 1; }
+	@test -f CONTRIBUTING.md || { echo "ERROR: CONTRIBUTING.md must exist at repository root"; exit 1; }
+
+gate: check audit
 
 host-gate: gate
 
