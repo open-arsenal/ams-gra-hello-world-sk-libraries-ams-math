@@ -1,7 +1,7 @@
 # All build args — defined once at the top.
 # CI overrides BUILDER_PREFIX/BUILDER_TAG to pull cached builder from registry.
-ARG BUILD_IMAGE=quay.io/almalinuxorg/almalinux:10.1-20260129
-ARG RUNTIME_IMAGE=quay.io/almalinuxorg/10-micro:10.1-20260129
+ARG BUILD_IMAGE=quay.io/almalinuxorg/almalinux:10.2-20261114
+ARG RUNTIME_IMAGE=quay.io/almalinuxorg/10-micro:10.2-20261114
 ARG BASE_BUILDER_IMAGE=
 ARG BUILDER_PREFIX=
 ARG BUILDER_TAG=
