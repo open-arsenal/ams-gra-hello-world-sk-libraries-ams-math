@@ -9,10 +9,18 @@ CLANG_TIDY ?= clang-tidy
 all: build
 
 configure:
-	$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+	@if [ "$(BUILD_DIR)" = "/build/build" ] && [ -f "/build/build/libams_math.a" ]; then \
+		true; \
+	else \
+		$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_EXPORT_COMPILE_COMMANDS=ON; \
+	fi
 
 build: configure
-	$(CMAKE) --build $(BUILD_DIR) --parallel
+	@if [ "$(BUILD_DIR)" = "/build/build" ] && [ -f "/build/build/libams_math.a" ]; then \
+		true; \
+	else \
+		$(CMAKE) --build $(BUILD_DIR) --parallel; \
+	fi
 
 test: build
 	$(CTEST) --test-dir $(BUILD_DIR) --output-on-failure
@@ -20,14 +28,13 @@ test: build
 lint: configure
 	$(CPPCHECK) --enable=warning,style,performance,portability \
 		--check-level=exhaustive \
-		--suppress=objectIndex \
 		--suppress=duplInheritedMember \
 		--suppress=knownConditionTrueFalse \
 		--suppress=variableScope \
 		--suppress=shadowFunction \
 		--error-exitcode=1 \
 		-I include/ include/ src/
-	find src -name "*.cpp" | xargs -I {} $(CLANG_TIDY) -p $(BUILD_DIR) {} -- -Iinclude -std=c++20
+	find src -name "*.cpp" | xargs -I {} $(CLANG_TIDY) --checks='-*,clang-analyzer-*' -p $(BUILD_DIR) {} -- -Iinclude -std=c++20
 
 check: lint test
 

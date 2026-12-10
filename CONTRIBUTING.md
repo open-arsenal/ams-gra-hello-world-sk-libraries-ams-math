@@ -61,7 +61,7 @@ make clean
 | `make configure` | Configures the CMake build directory (`cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`). |
 | `make build` / `make all` | Runs `configure` and builds `ams_math` and unit test targets (`cmake --build build --parallel`). |
 | `make test` | Runs `build`, then runs `ctest --test-dir build --output-on-failure`. |
-| `make lint` | Runs `configure`, runs `cppcheck --enable=warning,style,performance,portability --check-level=exhaustive --suppress=objectIndex --suppress=duplInheritedMember --suppress=knownConditionTrueFalse --suppress=variableScope --suppress=shadowFunction --error-exitcode=1 -I include/ include/ src/`, and runs `find src -name "*.cpp" \| xargs -I {} clang-tidy -p build {} -- -Iinclude -std=c++20`. |
+| `make lint` | Runs `configure`, runs `cppcheck --enable=warning,style,performance,portability --check-level=exhaustive --suppress=duplInheritedMember --suppress=knownConditionTrueFalse --suppress=variableScope --suppress=shadowFunction --error-exitcode=1 -I include/ include/ src/`, and runs `find src -name "*.cpp" \| xargs -I {} clang-tidy -p build {} -- -Iinclude -std=c++20`. |
 | `make audit` | Verifies that `LICENSE` (or `LICENSE.md`), `INTENT.md`, `README.md`, and `CONTRIBUTING.md` exist at the repository root. |
 | `make clean` | Removes the `build` directory (`rm -rf build`). |
 

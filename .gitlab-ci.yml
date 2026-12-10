@@ -4,7 +4,7 @@
 # ==============================================================================
 
 include:
-  - component: $CI_SERVER_FQDN/$HELLO_WORLD_SK_NAMESPACE/ci-components/hwsk-service@v1.3.1
+  - component: $CI_SERVER_FQDN/$HELLO_WORLD_SK_NAMESPACE/ci-components/hwsk-service@v2.0.1
     inputs:
       project_name: "ams-math"
       publish_artifacts:
